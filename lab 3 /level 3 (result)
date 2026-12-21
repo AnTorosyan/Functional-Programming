@@ -1,0 +1,14 @@
+from typing import TypeVar, Generic
+
+T = TypeVar("T")
+E = TypeVar("E")
+
+frozen=True
+class Success(Generic[T]):
+    value: T
+
+frozen=True
+class Failure(Generic[E]):
+    error: E
+
+Result = Success[T] | Failure[E]
