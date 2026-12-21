@@ -1,13 +1,16 @@
+
 from typing import TypeVar, Generic
+from dataclasses import dataclass
+from user import User
 
 T = TypeVar("T")
 E = TypeVar("E")
 
-frozen=True
+@dataclass(frozen=True)
 class Success(Generic[T]):
     value: T
 
-frozen=True
+@dataclass(frozen=True)
 class Failure(Generic[E]):
     error: E
 
